@@ -24,6 +24,17 @@ nav a:hover{background:rgba(255,255,255,.1)}nav a.on{background:var(--lime);colo
 .lf{display:block;margin:.8rem 0 0;font-weight:600;font-size:.9rem}.lf input{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;background:#120d26;color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;font:inherit}.lf input:focus{outline:2px solid var(--cy)}
 .pw{position:relative;display:block;margin-top:.35rem}.pw input{margin-top:0!important;padding-right:4.6rem!important}.pwt{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--cy);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;padding:.3rem .5rem;border-radius:8px}.pwt:hover{color:var(--lime)}
 .subtabs{display:flex;gap:.5rem;margin:1.4rem 0 0}.subtabs button{font:inherit;font-weight:700;padding:.55rem 1.2rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:#d9d3ef;cursor:pointer}.subtabs button:hover{border-color:var(--lime)}.subtabs button.on{background:var(--lime);color:#0b0a14;border-color:var(--lime)}
+[hidden]{display:none!important}.calnote{border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:0 0 1rem;font-size:.9rem}.calnote.warn{border-color:#ffb347;color:#ffd9a0}
+.calhead{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.4rem 0 .8rem}.calhead h2{flex:1;min-width:8rem;text-align:center}.calhead .btn{padding:.4rem 1rem}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}.cdow{text-align:center;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);font-weight:700;padding:.3rem 0}
+.cday{min-height:5.6rem;border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;background:#0f0b1f;text-align:left;color:var(--fg);font:inherit;cursor:default;display:flex;flex-direction:column;gap:.15rem;overflow:hidden}
+.cday.out{opacity:.35}.cday.ed{cursor:pointer}.cday.ed:hover{border-color:var(--lime)}
+.cday .dn{font-weight:700;font-size:.9rem}.cday.td{box-shadow:inset 0 0 0 2px var(--cy)}
+.cday.oth{background:rgba(255,122,168,.1);border-color:rgba(255,122,168,.45)}.cday.me{background:rgba(198,255,61,.16);border-color:var(--lime)}
+.cday .nm{font-size:.72rem;line-height:1.25;color:#e8e3ff}.cday .nm.you{color:var(--lime);font-weight:700}
+.callegend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.9rem;font-size:.85rem}.lg{display:inline-block;width:.9rem;height:.9rem;border-radius:4px;vertical-align:-.12rem;border:1px solid var(--line)}.lg.me{background:rgba(198,255,61,.4);border-color:var(--lime)}.lg.oth{background:rgba(255,122,168,.3);border-color:rgba(255,122,168,.6)}.lg.td{box-shadow:inset 0 0 0 2px var(--cy)}
+.crange{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.3rem;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}.crange input{background:#120d26;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;font:inherit;color-scheme:dark}.crange .btn{padding:.45rem 1.1rem}
+@media(max-width:640px){.cday{min-height:3.8rem;padding:.3rem}.cday .nm{display:none}.cday .cnt{font-size:.7rem;color:var(--pink)}.calgrid{gap:.25rem}}
 .lerr{color:#ff7aa8;margin:.7rem 0 0;font-weight:600}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px}.inv{width:100%;border-collapse:collapse;font-size:.92rem}.inv th,.inv td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--line);white-space:nowrap}.inv th{color:var(--lime);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0;background:#120d26}.inv tr:last-child td{border:0}.inv td a{color:var(--cy)}
 .btn{display:inline-block;border-radius:99px;padding:.7rem 1.3rem;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;background:none;font:inherit;font-weight:700}
@@ -421,8 +432,8 @@ h3.yh{margin:1.6rem 0 .9rem}
 </div>
 
 <div id="labApp" hidden>
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem"><span class="mut">Signed in as <b>ksrlab</b></span><button class="btn" id="logout" type="button">Sign out</button></div>
-<div class="subtabs" id="subtabs"><button type="button" class="on" data-s="chem">Chemicals</button><button type="button" data-s="plas">Plasmids</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem"><span class="mut">Signed in as <b id="who">ksrlab</b></span><button class="btn" id="logout" type="button">Sign out</button></div>
+<div class="subtabs" id="subtabs"><button type="button" class="on" data-s="chem">Chemicals</button><button type="button" data-s="plas">Plasmids</button><button type="button" data-s="cal">Availability</button></div>
 <div id="pane-chem">
 <div class="bar"><input id="iq" placeholder="Search chemical, catalogue no., make, location…"><select id="im"><option value="">All makes</option></select><select id="il"><option value="">All locations</option></select><span class="mut" id="icnt" style="align-self:center"></span></div>
 <div class="tw"><table class="inv"><thead><tr><th>#</th><th>Chemical</th><th>CAS no.</th><th>Catalogue no.</th><th>Make</th><th>Pack size</th><th>Location</th><th>SDS</th></tr></thead><tbody id="ibody"></tbody></table></div>
@@ -432,6 +443,15 @@ h3.yh{margin:1.6rem 0 .9rem}
 <div class="bar"><input id="xq" placeholder="Search plasmid name, ID, backbone, insert, resistance, location…"><select id="xb"><option value="">All backbones</option></select><select id="xl"><option value="">All locations</option></select><span class="mut" id="xcnt" style="align-self:center"></span></div>
 <div class="tw"><table class="inv"><thead><tr><th>ID</th><th>Plasmid</th><th>Backbone</th><th>Insert / gene</th><th>Size (bp)</th><th>Resistance</th><th>Organism / use</th><th>Made by</th><th>Location</th><th>Map</th></tr></thead><tbody id="xbody"></tbody></table></div>
 <p id="xempty" class="mut" hidden>The plasmid catalogue will be added here soon. Each plasmid can have a map (image, PDF or GenBank file) linked in the last column.</p>
+</div>
+<div id="pane-cal" hidden>
+<p class="mut" style="margin:1.2rem 0 .6rem">Mark the days you will <b>not</b> be in the lab, so everyone can plan experiments and shared equipment. Click a day to mark or unmark it.</p>
+<div id="calnote" class="calnote" hidden></div>
+<div class="calhead"><button type="button" class="btn" id="cprev" aria-label="Previous month">&lsaquo;</button><h2 id="cmon" style="margin:0"></h2><button type="button" class="btn" id="cnext" aria-label="Next month">&rsaquo;</button><button type="button" class="btn" id="ctoday">Today</button></div>
+<div class="calgrid" id="calgrid"></div>
+<div class="callegend mut"><span><i class="lg me"></i> You are away</span><span><i class="lg oth"></i> Someone else is away</span><span><i class="lg td"></i> Today</span></div>
+<p id="cawayToday" class="mut" style="margin:.8rem 0 0"></p>
+<div id="crange" class="crange" hidden><b>Away for several days?</b> <label>From <input type="date" id="cfrom"></label> <label>To <input type="date" id="cto"></label> <button type="button" class="btn p" id="cadd">Mark away</button> <button type="button" class="btn" id="cdel">Clear</button></div>
 </div>
 </div>
 </section>
@@ -538,14 +558,19 @@ document.querySelectorAll('.chk input').forEach(function(c){c.onchange=function(
 var INV=[]; /* rows: {n:"Chemical",cas:"",cat:"",make:"",pack:"",loc:"",sds:"url"} */
 function h53(t){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
 var LOK='nviq6hqf3i';
-function labSet(on){document.getElementById('labLogin').hidden=on;document.getElementById('labApp').hidden=!on;if(on)drawInv()}
-function labSess(v){try{if(v===undefined)return sessionStorage.getItem('ksrlab')==='1';v?sessionStorage.setItem('ksrlab','1'):sessionStorage.removeItem('ksrlab')}catch(e){return false}}
-function labTry(e){if(e)e.preventDefault();var ok=h53(lu.value.trim().toLowerCase()+'\u0001'+lp.value.trim())===LOK;lerr.hidden=ok;if(ok){labSess(true);lp.value='';labSet(true)}else{lp.value=''}return false}
+/* Accounts: u = username, n = display name, w = 1 if the person may mark their own days, h = hash of username+password.
+   The real student list will be added here. (Browser-side check: keeps casual visitors out; the calendar itself is checked again on the server.) */
+var USERS=[{u:'ksrlab',n:'Lab account',w:0,h:LOK},{u:'demo',n:'Demo Student',w:1,h:'1v93xj1fi61'}];
+var CUR=null,CURPW='';
+function labSet(on){document.getElementById('labLogin').hidden=on;document.getElementById('labApp').hidden=!on;if(on){who.textContent=CUR?CUR.n:'';drawInv()}}
+function labSess(v){try{if(v===undefined){var j=sessionStorage.getItem('ksrlab_s');return j?JSON.parse(j):null}v?sessionStorage.setItem('ksrlab_s',JSON.stringify(v)):sessionStorage.removeItem('ksrlab_s')}catch(e){return null}}
+function labFind(u,p){u=u.trim().toLowerCase();var h=h53(u+'\u0001'+p);return USERS.filter(function(x){return x.u===u&&x.h===h})[0]||null}
+function labTry(e){if(e)e.preventDefault();var p=lp.value.trim(),a=labFind(lu.value,p);lerr.hidden=!!a;if(a){CUR=a;CURPW=p;labSess({u:a.u,p:p});lp.value='';labSet(true)}else{lp.value=''}return false}
 document.getElementById('loginForm').onsubmit=labTry;
 document.getElementById('lsub').onclick=labTry;
 [lu,lp].forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')labTry(k)}});
 document.getElementById('pwt').onclick=function(){var s=lp.type==='password';lp.type=s?'text':'password';this.textContent=s?'Hide':'Show';this.setAttribute('aria-pressed',s);this.setAttribute('aria-label',s?'Hide password':'Show password')};
-document.getElementById('logout').onclick=function(){labSess(false);labSet(false)};
+document.getElementById('logout').onclick=function(){labSess(false);CUR=null;CURPW='';labSet(false)};
 function ie(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function drawInv(){var im=document.getElementById('im'),il=document.getElementById('il');
  if(im.options.length<2){[...new Set(INV.map(r=>r.make).filter(Boolean))].sort().forEach(v=>im.add(new Option(v,v)));[...new Set(INV.map(r=>r.loc).filter(Boolean))].sort().forEach(v=>il.add(new Option(v,v)))}
@@ -560,6 +585,44 @@ function drawPla(){var xb=document.getElementById('xb'),xl=document.getElementBy
  xbody.innerHTML=L.map(r=>'<tr><td>'+ie(r.id)+'</td><td><b>'+ie(r.n)+'</b></td><td>'+ie(r.bb)+'</td><td>'+ie(r.ins)+'</td><td>'+ie(r.bp)+'</td><td>'+ie(r.res)+'</td><td>'+ie(r.use)+'</td><td>'+ie(r.by)+'</td><td>'+ie(r.loc)+'</td><td>'+(r.map?'<a href="'+ie(r.map)+'" target="_blank" rel="noopener">Map</a>':'')+'</td></tr>').join('');
  xempty.hidden=PLA.length>0;xcnt.textContent=PLA.length?L.length+' of '+PLA.length+' plasmids':''}
 [xq,xb,xl].forEach(function(e){e.oninput=drawPla});
-document.querySelectorAll('#subtabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#subtabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('pane-chem').hidden=b.dataset.s!=='chem';document.getElementById('pane-plas').hidden=b.dataset.s!=='plas';if(b.dataset.s==='plas')drawPla()}});
-labSet(labSess());
+document.querySelectorAll('#subtabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#subtabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('pane-chem').hidden=b.dataset.s!=='chem';document.getElementById('pane-plas').hidden=b.dataset.s!=='plas';document.getElementById('pane-cal').hidden=b.dataset.s!=='cal';if(b.dataset.s==='plas')drawPla();if(b.dataset.s==='cal')calOpen()}});
+
+/* ---- Availability calendar ----
+   CAL_URL: paste the Google Apps Script web-app URL here (see calendar-apps-script setup file). While it is empty the
+   calendar works in demo mode and saves only in this browser. */
+var CAL_URL='https://script.google.com/macros/s/AKfycbyLsh0NvRQMs5645f0QYHiHYXfkKQpKX3VIv7us3SdIpvrzPD5FhHZoAjVP6ObV-jk4dw/exec';
+var MARKS=[],cy=new Date().getFullYear(),cm=new Date().getMonth(),calBusy=false;
+function pad(n){return (n<10?'0':'')+n}
+function dkey(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
+function calNote(t,warn){calnote.hidden=!t;calnote.textContent=t||'';calnote.className='calnote'+(warn?' warn':'')}
+function calStoreLocal(){try{localStorage.setItem('ksrlab_cal',JSON.stringify(MARKS))}catch(e){}}
+function calLoadLocal(){try{MARKS=JSON.parse(localStorage.getItem('ksrlab_cal')||'[]')}catch(e){MARKS=[]}}
+function calApi(body){body.u=CUR.u;body.p=CURPW;return fetch(CAL_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.err||'error');return j})}
+function calOpen(){crange.hidden=!(CUR&&CUR.w);
+ if(!CAL_URL){calLoadLocal();calNote('Demo mode: the shared calendar is not connected yet, so days you mark are saved only in this browser.',true);calDraw();return}
+ calNote('Loading…');calApi({action:'list'}).then(function(j){MARKS=j.marks;calNote(CUR.w?'':'You are signed in with the shared lab account, which can view but not mark days. Sign in with your own student account to mark your days.');calDraw()}).catch(function(){calNote('Could not load the calendar. Check your connection or ask Dr. Rajan.',true);calDraw()})}
+function calDraw(){var first=new Date(cy,cm,1),start=(first.getDay()+6)%7,dim=new Date(cy,cm+1,0).getDate(),tk=dkey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+ cmon.textContent=first.toLocaleString('en-GB',{month:'long',year:'numeric'});
+ var by={};MARKS.forEach(function(r){(by[r.d]=by[r.d]||[]).push(r)});
+ var h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<div class="cdow">'+d+'</div>'}).join('');
+ for(var i=0;i<start;i++)h+='<div></div>';
+ for(var d=1;d<=dim;d++){var k=dkey(cy,cm,d),L=by[k]||[],mine=CUR&&L.some(function(r){return r.u===CUR.u}),others=L.filter(function(r){return !CUR||r.u!==CUR.u});
+  var names=L.slice(0,3).map(function(r){return '<span class="nm'+(CUR&&r.u===CUR.u?' you':'')+'">'+ie(r.n.split(' ')[0])+'</span>'}).join('')+(L.length>3?'<span class="nm">+'+(L.length-3)+' more</span>':'');
+  h+='<button type="button" class="cday'+(mine?' me':(others.length?' oth':''))+(k===tk?' td':'')+(CUR&&CUR.w?' ed':'')+'" data-d="'+k+'" title="'+ie(L.map(function(r){return r.n}).join(', '))+'"><span class="dn">'+d+'</span>'+names+(L.length?'<span class="cnt" style="display:none">'+L.length+' away</span>':'')+'</button>'}
+ calgrid.innerHTML=h;
+ var t=(by[tk]||[]).map(function(r){return r.n});cawayToday.textContent=t.length?'Away today: '+t.join(', '):'Everyone is in the lab today.'}
+function calSet(dates,on){if(!CUR||!CUR.w||calBusy||!dates.length)return;
+ var prev=MARKS.slice();
+ var set={};dates.forEach(function(d){set[d]=1});
+ MARKS=MARKS.filter(function(r){return !(r.u===CUR.u&&set[r.d])});
+ if(on)dates.forEach(function(d){MARKS.push({d:d,u:CUR.u,n:CUR.n})});
+ calDraw();
+ if(!CAL_URL){calStoreLocal();return}
+ calBusy=true;calApi({action:'set',dates:dates,on:on}).then(function(j){MARKS=j.marks;calBusy=false;calDraw()}).catch(function(){MARKS=prev;calBusy=false;calDraw();calNote('Could not save. Please try again.',true)})}
+calgrid.onclick=function(e){var b=e.target.closest('.cday');if(!b||!CUR||!CUR.w)return;var k=b.dataset.d,mine=MARKS.some(function(r){return r.d===k&&r.u===CUR.u});calSet([k],!mine)};
+cprev.onclick=function(){cm--;if(cm<0){cm=11;cy--}calDraw()};cnext.onclick=function(){cm++;if(cm>11){cm=0;cy++}calDraw()};
+ctoday.onclick=function(){var n=new Date();cy=n.getFullYear();cm=n.getMonth();calDraw()};
+function calRange(){var a=cfrom.value,b=cto.value||cfrom.value;if(!a)return[];if(b<a)b=a;var out=[],d=new Date(a+'T00:00:00');var e=new Date(b+'T00:00:00');while(d<=e&&out.length<120){out.push(dkey(d.getFullYear(),d.getMonth(),d.getDate()));d.setDate(d.getDate()+1)}return out}
+cadd.onclick=function(){calSet(calRange(),true)};cdel.onclick=function(){calSet(calRange(),false)};
+var _s=labSess();if(_s){var _a=labFind(_s.u,_s.p);if(_a){CUR=_a;CURPW=_s.p}}labSet(!!CUR);
 </script></body></html>
