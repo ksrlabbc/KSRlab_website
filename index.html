@@ -25,13 +25,14 @@ nav a:hover{background:rgba(255,255,255,.1)}nav a.on{background:var(--lime);colo
 .pw{position:relative;display:block;margin-top:.35rem}.pw input{margin-top:0!important;padding-right:4.6rem!important}.pwt{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--cy);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;padding:.3rem .5rem;border-radius:8px}.pwt:hover{color:var(--lime)}
 .subtabs{display:flex;gap:.5rem;margin:1.4rem 0 0}.subtabs button{font:inherit;font-weight:700;padding:.55rem 1.2rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:#d9d3ef;cursor:pointer}.subtabs button:hover{border-color:var(--lime)}.subtabs button.on{background:var(--lime);color:#0b0a14;border-color:var(--lime)}
 [hidden]{display:none!important}.calname{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:0 0 1rem}.calname label{font-weight:700}.calname input{background:#120d26;color:var(--fg);border:1px solid var(--lime);border-radius:99px;padding:.55rem 1rem;font:inherit;min-width:14rem;margin-left:.5rem}
+.cnext{margin-top:1.3rem;border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}.cnext h3{margin:0 0 .7rem;font-size:1.05rem}.cnext .cr{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:baseline;padding:.45rem 0;border-top:1px dashed var(--line)}.cnext .cr:first-of-type{border-top:0}.cnext .cr b{min-width:9rem}.cnext .dt{display:inline-block;border:1px solid rgba(255,122,168,.5);background:rgba(255,122,168,.1);border-radius:99px;padding:.15rem .7rem;font-size:.85rem}
 .calnote{border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:0 0 1rem;font-size:.9rem}.calnote.warn{border-color:#ffb347;color:#ffd9a0}
 .calhead{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.4rem 0 .8rem}.calhead h2{flex:1;min-width:8rem;text-align:center}.calhead .btn{padding:.4rem 1rem}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}.cdow{text-align:center;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);font-weight:700;padding:.3rem 0}
 .cday{min-height:5.6rem;border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;background:#0f0b1f;text-align:left;color:var(--fg);font:inherit;cursor:default;display:flex;flex-direction:column;gap:.15rem;overflow:hidden}
 .cday.out{opacity:.35}.cday.ed{cursor:pointer}.cday.ed:hover{border-color:var(--lime)}
 .cday .dn{font-weight:700;font-size:.9rem}.cday.td{box-shadow:inset 0 0 0 2px var(--cy)}
-.cday.oth{background:rgba(255,122,168,.1);border-color:rgba(255,122,168,.45)}.cday.me{background:rgba(198,255,61,.16);border-color:var(--lime)}
+.cday.oth{background:rgba(255,122,168,.1);border-color:rgba(255,122,168,.45)}.cday.me{background:rgba(255,122,168,.1);border-color:rgba(255,122,168,.45)}
 .cday .nm{font-size:.72rem;line-height:1.25;color:#e8e3ff}.cday .nm.you{color:var(--lime);font-weight:700}
 .callegend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.9rem;font-size:.85rem}.lg{display:inline-block;width:.9rem;height:.9rem;border-radius:4px;vertical-align:-.12rem;border:1px solid var(--line)}.lg.me{background:rgba(198,255,61,.4);border-color:var(--lime)}.lg.oth{background:rgba(255,122,168,.3);border-color:rgba(255,122,168,.6)}.lg.td{box-shadow:inset 0 0 0 2px var(--cy)}
 .crange{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.3rem;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}.crange input{background:#120d26;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;font:inherit;color-scheme:dark}.crange .btn{padding:.45rem 1.1rem}
@@ -451,8 +452,8 @@ h3.yh{margin:1.6rem 0 .9rem}
 <div id="calnote" class="calnote" hidden></div>
 <div class="calhead"><button type="button" class="btn" id="cprev" aria-label="Previous month">&lsaquo;</button><h2 id="cmon" style="margin:0"></h2><button type="button" class="btn" id="cnext" aria-label="Next month">&rsaquo;</button><button type="button" class="btn" id="ctoday">Today</button></div>
 <div class="calgrid" id="calgrid"></div>
-<div class="callegend mut"><span><i class="lg me"></i> You are away</span><span><i class="lg oth"></i> Someone else is away</span><span><i class="lg td"></i> Today</span></div>
-<p id="cawayToday" class="mut" style="margin:.8rem 0 0"></p>
+<div class="callegend mut"><span><i class="lg oth"></i> Someone is away</span><span><i class="lg td"></i> Today</span></div>
+<div id="csum" class="cnext"></div>
 <div id="crange" class="crange" hidden><b>Away for several days?</b> <label>From <input type="date" id="cfrom"></label> <label>To <input type="date" id="cto"></label> <button type="button" class="btn p" id="cadd">Mark away</button> <button type="button" class="btn" id="cdel">Clear</button></div>
 </div>
 </div>
@@ -615,7 +616,11 @@ function calDraw(){var M=me(),first=new Date(cy,cm,1),start=(first.getDay()+6)%7
   var names=L.slice(0,3).map(function(r){return '<span class="nm'+(M&&r.u===M.u?' you':'')+'">'+ie(r.n.split(' ')[0])+'</span>'}).join('')+(L.length>3?'<span class="nm">+'+(L.length-3)+' more</span>':'');
   h+='<button type="button" class="cday'+(mine?' me':(others.length?' oth':''))+(k===tk?' td':'')+(CUR&&CUR.w?' ed':'')+'" data-d="'+k+'" title="'+ie(L.map(function(r){return r.n}).join(', '))+'"><span class="dn">'+d+'</span>'+names+(L.length?'<span class="cnt" style="display:none">'+L.length+' away</span>':'')+'</button>'}
  calgrid.innerHTML=h;
- var t=(by[tk]||[]).map(function(r){return r.n});cawayToday.textContent=t.length?'Away today: '+t.join(', '):'Everyone is in the lab today.'}
+ var T0=new Date();T0.setHours(0,0,0,0);var win=[];for(var q=0;q<14;q++){var x=new Date(T0);x.setDate(T0.getDate()+q);win.push(x)}
+ var P={};win.forEach(function(x){var k=dkey(x.getFullYear(),x.getMonth(),x.getDate());(by[k]||[]).forEach(function(r){(P[r.u]=P[r.u]||{n:r.n,days:[]}).days.push(x)})});
+ var fm=function(x){return x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+ var rows=Object.keys(P).sort(function(a,b){return P[a].days[0]-P[b].days[0]||P[a].n.localeCompare(P[b].n)}).map(function(u){var D=P[u].days,R=[],st=D[0],pv=D[0];for(var i=1;i<=D.length;i++){var c=D[i];if(c&&(c-pv)/864e5===1){pv=c;continue}R.push(st.getTime()===pv.getTime()?fm(st):fm(st)+' \u2013 '+fm(pv));st=c;pv=c}return '<div class="cr"><b>'+ie(P[u].n)+'</b>'+R.map(function(t){return '<span class="dt">'+t+'</span>'}).join('')+'</div>'}).join('');
+ csum.innerHTML='<h3>Not available in the next 2 weeks <span class="mut" style="font-weight:400">('+fm(win[0])+' \u2013 '+fm(win[13])+')</span></h3>'+(rows||'<p class="mut" style="margin:0">Everyone is available for the next 2 weeks.</p>')}
 function calSet(dates,on){var M=me();if(!CUR||!CUR.w||calBusy||!dates.length)return;if(!M){calNote('Please type your name first, then mark your days.',true);calname.focus();return}
  var prev=MARKS.slice();
  var set={};dates.forEach(function(d){set[d]=1});
@@ -623,7 +628,7 @@ function calSet(dates,on){var M=me();if(!CUR||!CUR.w||calBusy||!dates.length)ret
  if(on)dates.forEach(function(d){MARKS.push({d:d,u:M.u,n:M.n})});
  calDraw();
  if(!CAL_URL){calStoreLocal();return}
- calBusy=true;calApi({action:'set',dates:dates,on:on,name:M.n}).then(function(j){MARKS=j.marks;calBusy=false;calDraw()}).catch(function(){MARKS=prev;calBusy=false;calDraw();calNote('Could not save. Please try again.',true)})}
+ calBusy=true;calApi({action:'set',dates:dates,on:on,name:M.n}).then(function(j){MARKS=j.marks;calBusy=false;calDraw()}).catch(function(er){MARKS=prev;calBusy=false;calDraw();calNote('Could not save ('+(er&&er.message?er.message:'no reply')+'). Please try again.',true)})}
 calgrid.onclick=function(e){var b=e.target.closest('.cday');if(!b||!CUR||!CUR.w)return;var M=me();if(!M){calNote('Please type your name first, then click your days.',true);calname.focus();return}var k=b.dataset.d,mine=MARKS.some(function(r){return r.d===k&&r.u===M.u});calSet([k],!mine)};
 cprev.onclick=function(){cm--;if(cm<0){cm=11;cy--}calDraw()};cnext.onclick=function(){cm++;if(cm>11){cm=0;cy++}calDraw()};
 ctoday.onclick=function(){var n=new Date();cy=n.getFullYear();cm=n.getMonth();calDraw()};
